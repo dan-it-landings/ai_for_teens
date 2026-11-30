@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="description" content="Безкоштовний онлайн-курс зі штучного інтелекту та Python для підлітків 12–14 років. 20 занять, двічі на тиждень по 2 години, у будні після 16:00. Реєстрація та вступний тест.">
+<meta name="theme-color" content="#8D59FF">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:site_name" content="DAN.IT Education">
+<meta property="og:title" content="AI for Teens — реєстрація на безкоштовний курс">
+<meta property="og:description" content="Штучний інтелект і Python для підлітків 12–14 років. 20 онлайн-занять, двічі на тиждень по 2 години, у будні після 16:00.">
+<meta property="og:image" content="og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23212121'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='%238D59FF' text-anchor='middle'%3EAI%3C/text%3E%3C/svg%3E">
+<title>AI for Teens · Реєстрація · DAN.IT</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, motivational DAN.IT education brand
+   IDEA: a real course landing page that turns into a step-by-step application
+   PICTURE: violet hero with a cluster of pastel proof cards
+   COLOUR and TYPE: DAN.IT Design System — violet #8D59FF, ink #212121, off-white #F8F8FB, Manrope
+   LAYOUT: full-width bands at 1200px; form flow = sticky step rail + one calm column */
+:root{
+  --violet:#8D59FF;--violet-soft:#E2C6FF;--violet-tint:#F3EBFF;--mint:#DCFEBC;--sky:#BBECFF;--yellow:#FCF050;
+  --ink:#212121;--ink-2:#40404C;--ink-3:#64646B;--muted:#B3B3BF;--on-dark:#EDEDF9;
+  --line:#EDEDF9;--line-2:#E0DEE9;--bg:#FFFFFF;--bg-2:#F8F8FB;
+  --sh-card:0 4px 40px rgba(80,81,196,.20);--sh-inner:0 4px 40px rgba(80,81,196,.12);--sh-btn:0 4px 40px -10px rgba(80,81,196,.15);
+  --r-xl:24px;--r-lg:16px;--r-md:12px;--pill:999px;
+  --fd:"Fixel Display","Manrope",-apple-system,system-ui,sans-serif;--fb:"Manrope",-apple-system,system-ui,sans-serif;
+  --ease:cubic-bezier(.4,0,.2,1);--err:#D64545;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{background:var(--bg);color:var(--ink);font-family:var(--fb);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+svg.i{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.in{max-width:1200px;margin:0 auto;padding:0 32px}
+
+/* Header */
+.hdr{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:1px solid var(--line)}
+.hdr-in{display:flex;align-items:center;gap:20px;height:76px}
+.logo{display:block;cursor:pointer}.logo img{height:44px;width:auto}
+.htitle{margin-left:auto;font:600 15px/1.2 var(--fd);color:var(--ink-3)}
+.pwrap{width:180px;height:6px;background:var(--line);border-radius:var(--pill);overflow:hidden;display:none}
+.pfill{height:100%;width:0;background:var(--violet);border-radius:var(--pill);transition:width .4s var(--ease)}
+.hcta{height:48px;padding:0 24px;border:0;border-radius:var(--pill);background:var(--ink);color:var(--on-dark);font:500 16px/1 var(--fd);cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:background .15s,transform .15s}
+.hcta:hover{background:#000}.hcta:active{transform:scale(.98)}
+
+/* Shared type */
+h1,h2,h3{font-family:var(--fd);letter-spacing:-.02em;text-wrap:balance}
+.h2{font:700 clamp(30px,3.6vw,44px)/1.12 var(--fd);letter-spacing:-.02em;margin-bottom:14px}
+.lead{font:500 clamp(17px,1.5vw,20px)/1.5 var(--fd);letter-spacing:-.02em;color:var(--ink-3);max-width:640px}
+.sec-head{margin-bottom:40px}
+
+/* Buttons */
+.btn,.nb.nx,.rc{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:64px;padding:0 32px;border:0;border-radius:var(--pill);background:var(--ink);color:var(--on-dark);font:500 18px/1 var(--fd);letter-spacing:-.02em;cursor:pointer;box-shadow:var(--sh-btn);transition:background .15s,transform .15s,opacity .15s;text-decoration:none}
+.btn:hover,.nb.nx:hover:not(:disabled),.rc:hover{background:#000}
+.btn:active,.nb.nx:active:not(:disabled),.rc:active{transform:scale(.98)}
+.btn-line{display:inline-flex;align-items:center;justify-content:center;height:64px;padding:0 30px;border-radius:var(--pill);border:2px solid rgba(255,255,255,.85);color:#fff;font:500 18px/1 var(--fd);letter-spacing:-.02em;text-decoration:none;transition:background .2s}
+.btn-line:hover{background:rgba(255,255,255,.12)}
+.panel .btn{width:100%;margin-top:32px}
+.bk,.vsk{display:block;width:100%;background:none;border:0;color:var(--violet);font:500 17px/1.4 var(--fd);cursor:pointer;padding:14px;text-align:center;margin-top:4px;transition:opacity .15s}
+.bk:hover,.vsk:hover{opacity:.7}
+.nb,.rb{flex:1;height:64px;border-radius:var(--pill);background:transparent;color:var(--violet);border:2px solid var(--violet);font:500 18px/1 var(--fd);cursor:pointer;transition:opacity .15s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.nb:hover:not(:disabled),.rb:hover{opacity:.7}
+.nb:disabled{opacity:.3;cursor:not-allowed}
+.nb.nx{flex:1;border:0}
+
+/* HERO */
+.hero{background:var(--violet);color:#fff;position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;border:2px solid rgba(255,255,255,.22);pointer-events:none}
+.hero::before{width:760px;height:760px;right:-260px;top:-300px}
+.hero::after{width:480px;height:480px;right:-120px;top:-160px;border-color:rgba(255,255,255,.14)}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:center;padding-top:80px;padding-bottom:88px}
+.tag{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--violet);border-radius:var(--pill);padding:9px 18px;font:600 15px/1.2 var(--fd)}
+.hero h1{font:800 clamp(52px,7vw,88px)/1.02 var(--fd);letter-spacing:-.04em;margin:22px 0 20px}
+.hero .lead{color:rgba(255,255,255,.92);max-width:560px}
+.hero-act{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.cluster{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.st{border-radius:var(--r-xl);padding:24px;color:var(--ink);box-shadow:0 10px 40px rgba(33,33,33,.14);display:flex;flex-direction:column;gap:14px}
+.st:nth-child(1){background:#fff}
+.st:nth-child(2){background:var(--mint);transform:translateY(28px)}
+.st:nth-child(3){background:var(--sky)}
+.st:nth-child(4){background:var(--yellow);transform:translateY(28px)}
+.st b{width:64px;height:64px;border-radius:50%;background:var(--ink);color:var(--on-dark);display:flex;align-items:center;justify-content:center;font:700 24px/1 var(--fd);letter-spacing:-.02em}
+.st strong{font:700 19px/1.2 var(--fd);letter-spacing:-.02em}
+.st span{font:500 14px/1.4 var(--fb);color:var(--ink-2);margin-top:-8px}
+
+/* Bands */
+.band{padding:96px 0}
+.band.alt{background:var(--bg-2)}
+.cards4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.fc{background:#fff;border:1px solid var(--line);border-radius:var(--r-xl);box-shadow:var(--sh-inner);padding:28px}
+.fc .ico{width:52px;height:52px;border-radius:50%;border:2px solid var(--violet);color:var(--violet);display:flex;align-items:center;justify-content:center;margin-bottom:22px}
+.fc .ico svg{width:24px;height:24px}
+.fc h3{font:700 22px/1.2 var(--fd);margin-bottom:8px}
+.fc p{font:500 16px/1.5 var(--fb);color:var(--ink-3)}
+.fc.hl{background:var(--violet);border-color:var(--violet);color:#fff;box-shadow:0 10px 40px rgba(141,89,255,.35)}
+.fc.hl .ico{border-color:#fff;color:#fff}.fc.hl p{color:rgba(255,255,255,.88)}
+
+.split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:64px;align-items:start}
+.makes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.mk{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh-inner);padding:22px;display:flex;gap:14px;align-items:flex-start;font:600 17px/1.4 var(--fd);letter-spacing:-.02em}
+.mk:last-child{grid-column:1/-1;background:var(--violet-tint);border-color:var(--violet-soft)}
+.mk em{font-style:normal;flex:none;width:30px;height:30px;border-radius:50%;background:var(--violet);color:#fff;display:flex;align-items:center;justify-content:center;font:700 14px/1 var(--fd)}
+.need{margin-top:32px;display:flex;gap:16px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;box-shadow:var(--sh-inner)}
+.need p{font:500 16px/1.55 var(--fb);color:var(--ink-3)}.need strong{color:var(--ink)}
+.need .ico{flex:none;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center}
+
+.steps4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:s}
+.s4{position:relative;padding:28px;border-radius:var(--r-xl);background:var(--bg-2);border:1px solid var(--line)}
+.s4 b{display:flex;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;align-items:center;justify-content:center;font:700 18px/1 var(--fd);margin-bottom:18px}
+.s4 h3{font:700 20px/1.25 var(--fd);margin-bottom:6px}
+.s4 p{font:500 15px/1.5 var(--fb);color:var(--ink-3)}
+.s4 .who{display:inline-block;margin-top:14px;font:600 13px/1 var(--fd);padding:7px 12px;border-radius:var(--pill);background:#fff;color:var(--violet);box-shadow:var(--sh-btn)}
+.video{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border-radius:var(--r-xl);overflow:hidden;border:1px solid var(--violet-soft)}
+.video>div{padding:36px}
+.video .v1{background:var(--violet-tint)}.video .v2{background:#fff}
+.video h3{font:700 24px/1.2 var(--fd);margin-bottom:8px}
+.video .sub{font:500 16px/1.5 var(--fb);color:var(--ink-3);margin-bottom:20px}
+
+.ctaband{background:var(--violet-tint);padding:80px 0}
+.cta-in{display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.cta-in .h2{margin-bottom:8px}
+.foot{border-top:1px solid var(--line);padding:36px 0}
+.foot-in{display:flex;align-items:center;gap:28px;flex-wrap:wrap;justify-content:space-between}
+.foot img{height:36px;width:auto}
+.foot p{font:500 14px/1.6 var(--fb);color:var(--ink-3)}
+.foot a{color:var(--violet);text-decoration:none}
+
+/* Lists reused */
+.tl{display:flex;flex-direction:column;gap:12px}
+.ti{display:flex;align-items:flex-start;gap:12px;font:500 17px/1.45 var(--fd);letter-spacing:-.02em}
+.tb{width:22px;height:22px;min-width:22px;border-radius:50%;background:var(--violet) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/12px no-repeat;margin-top:1px}
+.steps{display:flex;flex-direction:column;gap:18px}
+.stp{display:flex;align-items:flex-start;gap:16px}
+.stp-n{width:36px;height:36px;min-width:36px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font:700 15px/1 var(--fd)}
+.stp-b{font:700 18px/1.35 var(--fd);letter-spacing:-.02em;padding-top:6px}
+.stp-b small{display:block;font:500 15px/1.5 var(--fb);color:var(--ink-3);margin-top:4px;letter-spacing:0}
+
+/* FLOW (form pages) */
+#flow{display:none;background:var(--bg-2);min-height:calc(100vh - 76px)}
+#flow.on{display:block}
+.flow-grid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:40px;align-items:start;padding-top:48px;padding-bottom:96px}
+.side{position:sticky;top:112px}
+.rail{list-style:none;display:flex;flex-direction:column;gap:4px;margin-bottom:24px}
+.rail li{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:var(--r-md);font:600 16px/1.2 var(--fd);color:var(--ink-3)}
+.rail li i{font-style:normal;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line-2);display:flex;align-items:center;justify-content:center;font:700 14px/1 var(--fd);background:#fff;flex:none}
+.rail li.on{background:#fff;color:var(--ink);box-shadow:var(--sh-btn)}
+.rail li.on i{background:var(--violet);border-color:var(--violet);color:#fff}
+.rail li.done{color:var(--ink)}
+.rail li.done i{background:var(--ink);border-color:var(--ink);color:#fff}
+.sum{background:var(--violet);color:#fff;border-radius:var(--r-lg);padding:22px}
+.sum h4{font:700 20px/1.2 var(--fd);margin-bottom:12px}
+.sum ul{list-style:none;display:flex;flex-direction:column;gap:8px;font:500 15px/1.4 var(--fb);color:rgba(255,255,255,.92)}
+.sum li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#fff;margin-right:10px;vertical-align:middle}
+.mstep{display:none}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--r-xl);box-shadow:var(--sh-inner);padding:52px 56px;max-width:760px}
+.sc{display:none}.sc.on{display:block;animation:fu .35s var(--ease)}
+.pt{font:700 clamp(30px,3.4vw,42px)/1.12 var(--fd);letter-spacing:-.02em;margin-bottom:12px}
+.pt em{font-style:normal;color:var(--violet)}
+.pd{color:var(--ink-3);font:500 18px/1.5 var(--fd);letter-spacing:-.02em;margin-bottom:32px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+/* in-panel helper blocks: flat, no nested shadows */
+.ic,.tc,.hb{background:var(--bg-2);border-radius:var(--r-lg);border:0}
+.ic{padding:26px;margin-bottom:20px}
+.ic-tit,.tc-tit{font:700 20px/1.2 var(--fd);margin-bottom:18px}
+.ic-tit em{font-style:normal}
+.tc{padding:24px;margin-bottom:20px}
+.hb{padding:18px 20px;margin-bottom:16px;display:flex;gap:14px;align-items:flex-start}
+.hb-ic,.bn-ic{width:40px;height:40px;min-width:40px;border-radius:50%;border:2px solid var(--violet);color:var(--violet);display:flex;align-items:center;justify-content:center;background:#fff}
+.hb-tx{font:500 16px/1.55 var(--fb);color:var(--ink-3);padding-top:2px}
+.hb-tx strong{color:var(--ink)}
+.banner{padding:24px;margin-bottom:20px;display:flex;gap:16px;align-items:flex-start;background:var(--violet);border-radius:var(--r-lg);color:#fff}
+.banner .bn-ic{color:var(--violet);border-color:#fff}
+.bn-tit{font:700 22px/1.25 var(--fd);margin-bottom:6px}
+.bn-ds{font:500 16px/1.55 var(--fb);color:rgba(255,255,255,.9)}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:8px}
+.sc-card{border-radius:var(--r-lg);padding:18px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.sc-card:nth-child(1){background:var(--violet-soft)}.sc-card:nth-child(2){background:var(--mint)}.sc-card:nth-child(3){background:var(--sky)}
+.sc-num{width:52px;height:52px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font:700 20px/1 var(--fd)}
+.sc-lbl{font:700 16px/1.25 var(--fd);letter-spacing:-.02em}
+.sc-lbl span{display:block;font:500 13px/1.35 var(--fb);margin-top:3px;color:var(--ink-2);letter-spacing:0}
+
+/* Form controls */
+.fl{margin-bottom:18px}
+.fl label{display:block;font:700 16px/1.3 var(--fd);letter-spacing:-.02em;margin-bottom:10px}
+.req{color:var(--violet);margin-left:2px}
+input.fi,.vfi{width:100%;height:60px;padding:0 22px;border-radius:var(--r-md);border:1.5px solid var(--line-2);background:#fff;font:500 17px/1.45 var(--fd);color:var(--ink);outline:none;transition:border-color .3s var(--ease)}
+input.fi::placeholder,.vfi::placeholder{color:#969696}
+input.fi:focus,.vfi:focus{border-color:var(--violet)}
+input.fi.err{border-color:var(--err)!important}
+input.oi{margin-top:10px;display:none}
+.vfi.ok{border-color:var(--violet)}
+.rg{display:flex;flex-direction:column;gap:10px}
+.ro{display:flex;align-items:center;gap:14px;padding:16px 20px;border-radius:var(--r-md);border:1.5px solid var(--line-2);background:#fff;cursor:pointer;user-select:none;font:500 17px/1.35 var(--fd);letter-spacing:-.02em;transition:border-color .3s var(--ease),background .3s var(--ease)}
+.ro:hover{border-color:var(--violet-soft)}
+.ro.sel{border-color:var(--violet);background:var(--violet-tint)}
+.rd{width:20px;height:20px;min-width:20px;border-radius:50%;border:1.5px solid var(--line-2);display:flex;align-items:center;justify-content:center;background:#fff}
+.ro.sel .rd{border-color:var(--violet)}
+.rdi{width:10px;height:10px;border-radius:50%;background:var(--violet);display:none}
+.ro.sel .rdi{display:block}
+.cc{background:#fff;border:1.5px solid var(--line-2);border-radius:var(--r-lg);padding:20px 22px;margin-bottom:14px;display:flex;gap:14px;align-items:flex-start;cursor:pointer;transition:border-color .3s var(--ease),background .3s var(--ease)}
+.cc:hover{border-color:var(--violet-soft)}
+.cc.chk{border-color:var(--violet);background:var(--violet-tint)}
+.cb{width:24px;height:24px;min-width:24px;border-radius:8px;border:1.5px solid var(--line-2);display:flex;align-items:center;justify-content:center;background:#fff}
+.cc.chk .cb{background:var(--violet);border-color:var(--violet)}
+.ct{font:500 15px/1.55 var(--fb);color:var(--ink-3)}
+.ct strong{display:block;font:700 17px/1.3 var(--fd);letter-spacing:-.02em;color:var(--ink);margin-bottom:6px}
+.err-msg{font:600 14px/1.4 var(--fb);color:var(--err);margin:-6px 0 14px;display:none}
+.err-msg.on{display:block}
+
+/* Quiz */
+.qmeta{display:flex;align-items:center;gap:12px;margin-bottom:24px;flex-wrap:wrap}
+.qtag{background:var(--ink);color:#fff;border-radius:var(--pill);padding:8px 18px;font:700 15px/1.2 var(--fd)}
+.qcnt{color:var(--ink-3);font:500 15px/1.2 var(--fb)}
+.qcat{margin-left:auto;font:600 14px/1.2 var(--fd);padding:8px 16px;border-radius:var(--pill);background:var(--violet-tint);color:var(--violet)}
+.qtxt{font:700 clamp(22px,2.4vw,28px)/1.28 var(--fd);letter-spacing:-.02em;margin-bottom:26px}
+.opt{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:var(--r-md);border:1.5px solid var(--line-2);margin-bottom:10px;cursor:pointer;user-select:none;transition:border-color .3s var(--ease),background .3s var(--ease)}
+.opt:hover{border-color:var(--violet-soft)}
+.opt.sel{border-color:var(--violet);background:var(--violet-tint)}
+.ol{width:34px;height:34px;min-width:34px;border-radius:50%;border:1.5px solid var(--line-2);display:flex;align-items:center;justify-content:center;font:700 14px/1 var(--fd);color:var(--ink-3);background:#fff}
+.opt.sel .ol{background:var(--violet);border-color:var(--violet);color:#fff}
+.ot{font:500 17px/1.45 var(--fd);letter-spacing:-.02em}
+.nav{display:flex;gap:12px;margin-top:28px}
+
+/* Video + results */
+.vlbl{display:block;font:700 16px/1.3 var(--fd);margin-bottom:10px}
+.vh{font:500 15px/1.55 var(--fb);color:var(--ink-3);margin:10px 0 24px}
+.vh a{color:var(--violet);text-decoration:none}
+.rring-w{display:flex;justify-content:center;margin-bottom:24px}
+.rring{position:relative;width:190px;height:190px}
+.rring svg{transform:rotate(-90deg)}
+.rrt{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center}
+.rpct{font:800 44px/1 var(--fd);letter-spacing:-.02em}
+.rsub{font:500 14px/1.2 var(--fb);color:var(--ink-3);margin-top:6px}
+.rname{text-align:center;font:600 16px/1.3 var(--fb);color:var(--ink-3);margin-bottom:8px}
+.rtit{font:700 34px/1.2 var(--fd);text-align:center;margin-bottom:10px}
+.rdsc{color:var(--ink-3);text-align:center;font:500 18px/1.5 var(--fd);margin:0 auto 32px;max-width:480px}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
+.dc{background:var(--bg-2);border-radius:var(--r-lg);padding:20px 22px}
+.dl{font:600 15px/1.3 var(--fd);color:var(--ink-3);margin-bottom:12px}
+.dt{height:8px;background:#fff;border-radius:var(--pill);overflow:hidden;margin-bottom:10px}
+.df{height:8px;border-radius:var(--pill);background:var(--violet);transition:width .9s var(--ease);width:0%}
+.dv{font:700 26px/1 var(--fd)}
+.vc{background:var(--violet-tint);border-radius:var(--r-lg);padding:24px;margin-bottom:16px}
+.vt{font:700 20px/1.2 var(--fd);margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.vd{width:10px;height:10px;border-radius:50%;background:var(--violet)}
+.vb{font:500 16px/1.6 var(--fb);color:var(--ink-3)}.vb strong{color:var(--ink)}.vb a{color:var(--violet);word-break:break-all}
+.ract{display:flex;gap:12px;margin-top:24px}.rc{flex:2}
+
+@keyframes fu{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+@media(max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:40px;padding-top:56px;padding-bottom:72px}
+  .cluster{grid-template-columns:repeat(4,minmax(0,1fr))}.st:nth-child(2),.st:nth-child(4){transform:none}
+  .cards4,.steps4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .split{grid-template-columns:1fr;gap:36px}
+  .flow-grid{grid-template-columns:1fr;gap:20px;padding-top:24px}
+  .side{position:static}.rail,.sum{display:none}
+  .mstep{display:flex;align-items:center;gap:12px;font:600 15px/1.2 var(--fd);color:var(--ink-3)}
+  .mstep b{color:var(--ink)}
+  .mdots{display:flex;gap:6px;margin-left:auto}.mdots i{width:24px;height:6px;border-radius:var(--pill);background:var(--line-2)}.mdots i.on{background:var(--violet)}.mdots i.done{background:var(--ink)}
+  .panel{max-width:none}
+}
+@media(max-width:640px){
+  .in{padding-left:18px;padding-right:18px}
+  .hdr-in{height:64px}.logo img{height:34px}.htitle{display:none}.hcta{height:42px;padding:0 16px;font-size:15px;margin-left:auto}.pwrap{margin-left:auto;width:120px}
+  .hero h1{font-size:48px}
+  .hero-act .btn,.hero-act .btn-line{width:100%}
+  .cluster{grid-template-columns:1fr 1fr;gap:12px}.st{padding:18px}.st b{width:52px;height:52px;font-size:20px}.st strong{font-size:17px}
+  .band{padding:64px 0}.ctaband{padding:56px 0}
+  .cards4,.steps4,.makes{grid-template-columns:1fr}
+  .video{grid-template-columns:1fr}.video>div{padding:24px}
+  .cta-in .btn{width:100%}
+  .panel{padding:28px 20px;border-radius:var(--r-lg)}
+  .grid2{grid-template-columns:1fr;gap:0}
+  .sgrid{grid-template-columns:1fr}.sc-card{flex-direction:row;align-items:center}
+  .dgrid{gap:10px}.dc{padding:16px}
+  .ract{flex-direction:column-reverse}.rb,.rc{flex:none;width:100%}
+  .rtit{font-size:28px}
+}
+</style>
+</head>
+<body>
+<header class="hdr"><div class="in hdr-in">
+  <a class="logo" onclick="go('s0');return false" href="#"><img src="data:image/png;base64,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" alt="DAN.IT Education" width="155" height="44"></a>
+  <div class="htitle" id="hT">AI for Teens</div>
+  <div class="pwrap" id="pw"><div class="pfill" id="pf"></div></div>
+  <button class="hcta" id="hCta" onclick="go('s1')">Зареєструватися</button>
+</div></header>
+
+<div id="landing">
+<!-- INTRO -->
+<div class="sc on" id="s0">
+<section class="hero"><div class="in hero-grid">
+  <div>
+    <span class="tag">Безкоштовно · для підлітків 12–14 років</span>
+    <h1>AI for Teens</h1>
+    <p class="lead">Онлайн-курс зі штучного інтелекту та програмування на Python. Дитина навчиться працювати з ChatGPT, Claude та іншими AI-інструментами, створить власний сайт і Python-чатбота, а наприкінці презентує свій проєкт на Demo Day.</p>
+    <div class="hero-act">
+      <button class="btn" onclick="go('s1')">Зареєструвати дитину <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+      <a class="btn-line" href="#how">Як проходить відбір</a>
+    </div>
+  </div>
+  <div class="cluster">
+    <div class="st"><b>20</b><strong>онлайн-занять</strong><span>з живим викладачем</span></div>
+    <div class="st"><b>2</b><strong>рази на тиждень</strong><span>у будні після 16:00</span></div>
+    <div class="st"><b>2</b><strong>години</strong><span>триває кожне заняття</span></div>
+    <div class="st"><b>0 ₴</b><strong>вартість</strong><span>навчання безкоштовне</span></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="in">
+  <div class="sec-head"><h2 class="h2">Формат і графік</h2><p class="lead">Заняття проходять онлайн у прямому ефірі. Досвід у програмуванні не потрібен.</p></div>
+  <div class="cards4">
+    <div class="fc hl"><div class="ico"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><h3>Двічі на тиждень</h3><p>20 занять по 2 години, у будні дні після 16:00.</p></div>
+    <div class="fc"><div class="ico"><svg class="i" viewBox="0 0 24 24"><path d="m16 13 5.22 3.48a.5.5 0 0 0 .78-.42V7.94a.5.5 0 0 0-.76-.42L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></div><h3>Онлайн наживо</h3><p>Zoom або Google Meet, викладач і ментор на звʼязку. Записи занять на навчальній платформі.</p></div>
+    <div class="fc"><div class="ico"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><h3>2,5 місяці</h3><p>Навчання завершується не пізніше 28.02.2027.</p></div>
+    <div class="fc"><div class="ico"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></svg></div><h3>Demo Day і сертифікат</h3><p>Презентація фінального проєкту та сертифікат DAN.IT Education.</p></div>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="in split">
+  <div>
+    <h2 class="h2">Що створить дитина за курс</h2>
+    <p class="lead">Два блоки — AI-інструменти та Python — і фінальний проєкт на вибір: AI-сайт, Python-чатбот або AI-книга чи комікс.</p>
+    <div class="need"><div class="ico"><svg class="i" viewBox="0 0 24 24"><path d="M20 16V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v9m16 0H4m16 0 1.28 2.55a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45L4 16"/></svg></div><p><strong>Що потрібно для навчання:</strong> компʼютер або ноутбук з інтернетом (зі смартфона навчатися не вийде) і щонайменше 4 години на тиждень на заняття, плюс трохи часу на домашні завдання.</p></div>
+  </div>
+  <div class="makes">
+    <div class="mk"><em>1</em>AI-зображення, тексти, відео та інтерактивні історії</div>
+    <div class="mk"><em>2</em>Власний сайт на Google Sites з AI-контентом</div>
+    <div class="mk"><em>3</em>Перші програми мовою Python</div>
+    <div class="mk"><em>4</em>Консольного AI-чатбота з підключенням до OpenAI API</div>
+    <div class="mk"><em>5</em>Фінальний проєкт, який дитина презентує на Demo Day батькам, викладачам та одногрупникам</div>
+  </div>
+</div></section>
+
+<section class="band" id="how"><div class="in">
+  <div class="sec-head"><h2 class="h2">Як проходить реєстрація</h2><p class="lead">Близько 15 хвилин. Почніть разом із дитиною: першу частину заповнюють батьки, тест і відео — сама дитина.</p></div>
+  <div class="steps4">
+    <div class="s4"><b>1</b><h3>Дані батьків</h3><p>Контакти одного з батьків або опікуна, статус і громада.</p><span class="who">Заповнюють батьки</span></div>
+    <div class="s4"><b>2</b><h3>Дані дитини та згоди</h3><p>Рік народження, наявність компʼютера, підтвердження графіка.</p><span class="who">Заповнюють батьки</span></div>
+    <div class="s4"><b>3</b><h3>Вступний тест</h3><p>12 коротких питань про інтереси та логіку. Близько 10 хвилин.</p><span class="who">Проходить дитина</span></div>
+    <div class="s4"><b>4</b><h3>Відео-знайомство</h3><p>Посилання на коротке відео про себе, 1–2 хвилини.</p><span class="who">Записує дитина</span></div>
+  </div>
+  <div class="video">
+    <div class="v1">
+      <h3>Підготуйте відео заздалегідь</h3>
+      <p class="sub">Про що розповісти у відео:</p>
+      <div class="tl">
+        <div class="ti"><span class="tb"></span><span>Як тебе звати і скільки тобі років</span></div>
+        <div class="ti"><span class="tb"></span><span>Чому хочеш навчатися на курсі AI for Teens</span></div>
+        <div class="ti"><span class="tb"></span><span>Чи користувався вже AI-інструментами і що з ними робив</span></div>
+        <div class="ti"><span class="tb"></span><span>Хобі та захоплення у вільний час</span></div>
+        <div class="ti"><span class="tb"></span><span>Що хочеш створити наприкінці курсу</span></div>
+      </div>
+    </div>
+    <div class="v2">
+      <h3>Як надіслати</h3>
+      <p class="sub">Якість не важлива — важлива щирість.</p>
+      <div class="steps">
+        <div class="stp"><div class="stp-n">1</div><div class="stp-b">Запишіть відео на телефон або компʼютер<small>1–2 хвилини.</small></div></div>
+        <div class="stp"><div class="stp-n">2</div><div class="stp-b">Завантажте на Google Drive, YouTube або Dropbox<small>YouTube: «Приховане». Drive: «Усі, хто має посилання».</small></div></div>
+        <div class="stp"><div class="stp-n">3</div><div class="stp-b">Скопіюйте посилання<small>Воно знадобиться після тесту.</small></div></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="ctaband"><div class="in cta-in">
+  <div><h2 class="h2">Зареєструйте дитину на AI for Teens</h2><p class="lead">2 групи по 10 учасників. Організатори звʼяжуться з вами після відбору.</p></div>
+  <button class="btn" onclick="go('s1')">Розпочати реєстрацію <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+</div></section>
+
+<footer class="foot"><div class="in foot-in">
+  <img src="data:image/png;base64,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" alt="DAN.IT Education" width="127" height="36">
+  <p>Програма реалізується спільно з БО БФ «Відродження громад Півдня».<br>Питання щодо реєстрації: <a href="mailto:o.kovalyuk@dan-it.com.ua">o.kovalyuk@dan-it.com.ua</a></p>
+</div></footer>
+</div>
+</div>
+
+<div id="flow"><div class="in flow-grid">
+  <aside class="side">
+    <ol class="rail" id="rail">
+      <li data-k="1"><i>1</i>Батьки</li>
+      <li data-k="2"><i>2</i>Дитина</li>
+      <li data-k="3"><i>3</i>Згоди</li>
+      <li data-k="4"><i>4</i>Тест</li>
+      <li data-k="5"><i>5</i>Відео</li>
+      <li data-k="6"><i>6</i>Готово</li>
+    </ol>
+    <div class="sum"><h4>AI for Teens</h4><ul><li>20 онлайн-занять по 2 години</li><li>Двічі на тиждень</li><li>Будні після 16:00</li><li>12–14 років, безкоштовно</li></ul></div>
+    <div class="mstep" id="mstep"><span>Крок <b id="mNum">1</b> з 6 · <b id="mName">Батьки</b></span><div class="mdots" id="mdots"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  </aside>
+  <main class="panel">
+<div class="sc" id="s1">
+
+  <h2 class="pt">Контактна інформація<br><em>батьків або опікуна</em></h2>
+  <p class="pd">Заповніть дані одного з батьків або законного представника дитини.</p>
+  <div class="grid2">
+    <div class="fl"><label>Прізвище<span class="req">*</span></label><input class="fi" type="text" id="pLast" placeholder="Прізвище..."></div>
+    <div class="fl"><label>Ім'я<span class="req">*</span></label><input class="fi" type="text" id="pFirst" placeholder="Ім'я..."></div>
+  </div>
+  <div class="fl"><label>По батькові<span class="req">*</span></label><input class="fi" type="text" id="pMid" placeholder="По батькові..."></div>
+  <div class="grid2">
+    <div class="fl"><label>Номер телефону<span class="req">*</span></label><input class="fi" type="tel" id="pPhone" placeholder="+380..."></div>
+    <div class="fl"><label>Електронна пошта<span class="req">*</span></label><input class="fi" type="email" id="pEmail" placeholder="email@..."></div>
+  </div>
+  <p class="err-msg" id="pErr"></p>
+  <div class="fl" style="margin-top:6px">
+    <label>Статус<span class="req">*</span></label>
+    <div class="rg" id="rgStatus">
+      <div class="ro" onclick="pick('status','vpo',this)"><div class="rd"><div class="rdi"></div></div><span>ВПО (внутрішньо переміщена особа)</span></div>
+      <div class="ro" onclick="pick('status','local',this)"><div class="rd"><div class="rdi"></div></div><span>Місцевий мешканець</span></div>
+    </div>
+  </div>
+  <div class="fl">
+    <label>Громада проживання<span class="req">*</span></label>
+    <div class="rg" id="rgHromada">
+      <div class="ro" onclick="pick('hromada','Білозерська',this)"><div class="rd"><div class="rdi"></div></div><span>Білозерська</span></div>
+      <div class="ro" onclick="pick('hromada','Чорнобаївська',this)"><div class="rd"><div class="rdi"></div></div><span>Чорнобаївська</span></div>
+      <div class="ro" onclick="pick('hromada','Музиківська',this)"><div class="rd"><div class="rdi"></div></div><span>Музиківська</span></div>
+      <div class="ro" onclick="pick('hromada','Дар\'ївська',this)"><div class="rd"><div class="rdi"></div></div><span>Дар'ївська</span></div>
+      <div class="ro" onclick="pick('hromada','Херсонська',this)"><div class="rd"><div class="rdi"></div></div><span>Херсонська (м. Херсон)</span></div>
+      <div class="ro" onclick="pick('hromada','other',this)"><div class="rd"><div class="rdi"></div></div><span>Інше</span></div>
+    </div>
+    <input class="oi fi" type="text" id="hOther" placeholder="Вкажіть вашу громаду..." oninput="this.classList.remove('err')">
+  </div>
+  <button class="btn" onclick="submitParents()">Далі — інформація про дитину <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+  <button class="bk" onclick="go('s0')">Повернутися</button>
+</div>
+<div class="sc" id="s2">
+
+  <h2 class="pt">Дані<br><em>дитини-учасника</em></h2>
+  <p class="pd">Вкажіть дані дитини, яка братиме участь у програмі. Курс розрахований на підлітків 12–14 років.</p>
+  <div class="grid2">
+    <div class="fl"><label>Прізвище дитини<span class="req">*</span></label><input class="fi" type="text" id="cLast" placeholder="Прізвище..."></div>
+    <div class="fl"><label>Ім'я дитини<span class="req">*</span></label><input class="fi" type="text" id="cFirst" placeholder="Ім'я..."></div>
+  </div>
+  <div class="grid2">
+    <div class="fl"><label>По батькові<span class="req">*</span></label><input class="fi" type="text" id="cMid" placeholder="По батькові..."></div>
+    <div class="fl"><label>Рік народження<span class="req">*</span></label><input class="fi" type="number" id="cYear" placeholder="2013" min="2011" max="2015"></div>
+  </div>
+  <p class="err-msg" id="yErr">Програма для підлітків 12–14 років — вкажіть рік народження від 2011 до 2015</p>
+  <div class="fl">
+    <label>Стать<span class="req">*</span></label>
+    <div class="rg" id="rgGender">
+      <div class="ro" onclick="pick('gender','Дівчинка',this)"><div class="rd"><div class="rdi"></div></div><span>Дівчинка</span></div>
+      <div class="ro" onclick="pick('gender','Хлопчик',this)"><div class="rd"><div class="rdi"></div></div><span>Хлопчик</span></div>
+    </div>
+  </div>
+  <div class="fl">
+    <label>Чи має дитина інвалідність або особливі освітні потреби?<span class="req">*</span></label>
+    <div class="rg" id="rgDisab">
+      <div class="ro" onclick="pick('disability','Так',this)"><div class="rd"><div class="rdi"></div></div><span>Так</span></div>
+      <div class="ro" onclick="pick('disability','Ні',this)"><div class="rd"><div class="rdi"></div></div><span>Ні</span></div>
+    </div>
+  </div>
+  <div class="fl">
+    <label>Чи має дитина комп'ютер або ноутбук з доступом до інтернету?<span class="req">*</span></label>
+    <div class="rg" id="rgDevice">
+      <div class="ro" onclick="pick('device','Так',this)"><div class="rd"><div class="rdi"></div></div><span>Так, є комп'ютер або ноутбук</span></div>
+      <div class="ro" onclick="pick('device','Лише смартфон/планшет',this)"><div class="rd"><div class="rdi"></div></div><span>Лише смартфон або планшет</span></div>
+      <div class="ro" onclick="pick('device','Ні',this)"><div class="rd"><div class="rdi"></div></div><span>Ні</span></div>
+    </div>
+  </div>
+  <div class="hb" id="devNote" style="display:none;margin-bottom:0"><div class="hb-ic"><svg class="i" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/></svg></div><div class="hb-tx"><strong>Для занять потрібен комп'ютер або ноутбук.</strong> Ви все одно можете подати заявку — організатори зв'яжуться з вами, щоб обговорити варіанти.</div></div>
+  <button class="btn" onclick="submitChild()">Далі — підтвердження <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+  <button class="bk" onclick="go('s1')">Повернутися</button>
+</div>
+<div class="sc" id="s3">
+
+  <h2 class="pt">Згоди та<br><em>дозволи</em></h2>
+  <p class="pd">Будь ласка, прочитайте та підтвердіть перед початком тесту.</p>
+  <div class="cc" id="c3w" onclick="chk(3)"><div class="cb" id="c3b"></div><div class="ct"><strong>Графік занять *</strong>Підтверджую, що дитина зможе відвідувати 20 онлайн-занять двічі на тиждень по 2 години у будні дні після 16:00 і виконувати домашні завдання.</div></div>
+  <div class="cc" id="c1w" onclick="chk(1)"><div class="cb" id="c1b"></div><div class="ct"><strong>Згода на обробку персональних даних *</strong>Я, батько / мати / опікун, даю згоду на обробку моїх персональних даних і даних моєї дитини в межах реалізації навчальної програми «AI for Teens» відповідно до Закону України «Про захист персональних даних» №2297-VI від 1 червня 2010 року. Дані використовуються для організації навчання та звітності.</div></div>
+  <div class="cc" id="c2w" onclick="chk(2)"><div class="cb" id="c2b"></div><div class="ct"><strong>Дозвіл на використання фото та відео</strong>Я погоджуюсь, що фото та/або відео, зроблені БО БФ «Відродження громад Півдня» в межах проєкту (зокрема скріншоти онлайн-занять і роботи учасників), можуть використовуватися для документації та публікацій. Дозвіл відкликається за адресою vidrodzhennyahromadpivdny@gmail.com</div></div>
+  <p class="err-msg" id="cErr">Будь ласка, підтвердьте графік занять і згоду на обробку персональних даних</p>
+  <button class="btn" onclick="submitConsent()">Далі — тест для дитини <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+  <button class="bk" onclick="go('s2')">Повернутися</button>
+</div>
+<div class="sc" id="s4">
+
+  <h2 class="pt">Тест проходить<br><em>дитина</em></h2>
+  <div class="banner">
+    <div class="bn-ic"><svg class="i" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+    <div><div class="bn-tit">Передайте пристрій дитині!</div><div class="bn-ds">З цього моменту тест заповнює сам підліток. Відповіді мають відображати думки саме дитини, а не батьків.</div></div>
+  </div>
+  <div class="hb"><div class="hb-ic"><svg class="i" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6M10 22h4"/></svg></div><div class="hb-tx"><strong>Спеціальних знань не потрібно.</strong> Частина питань — про твої інтереси, частина — невеликі задачки на логіку. Відповідай чесно і не шукай відповідей в інтернеті. Тест займе близько 10 хвилин.</div></div>
+  <div class="sgrid">
+    <div class="sc-card"><div class="sc-num">12</div><div class="sc-lbl">питань<span>з чотирма варіантами</span></div></div>
+    <div class="sc-card"><div class="sc-num">10</div><div class="sc-lbl">хвилин<span>приблизно</span></div></div>
+    <div class="sc-card"><div class="sc-num">0</div><div class="sc-lbl">спецзнань<span>не потрібно</span></div></div>
+  </div>
+  <button class="btn" onclick="startTest()">Починаємо тест <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+</div>
+<div class="sc" id="sq">
+  <div class="qmeta"><div class="qtag" id="qT">Питання 1</div><div class="qcnt" id="qC">1 / 12</div><div class="qcat" id="qCat"></div></div>
+  <div class="qcard-flat">
+    <div class="qtxt" id="qTxt"></div>
+    <div id="qOpts"></div>
+  </div>
+  <div class="nav">
+    <button class="nb" id="bPrev" onclick="qPrev()" disabled>Назад</button>
+    <button class="nb nx" id="bNext" onclick="qNext()" disabled>Далі <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+  </div>
+</div>
+<div class="sc" id="sv">
+
+  <h2 class="pt">Надішли коротке<br><em>відео про себе</em></h2>
+  <p class="pd">Останній крок — невелике відео, де ти розповідаєш про себе.</p>
+  <div class="ic">
+    <div class="ic-tit"><em>Як надіслати відео</em></div>
+    <div class="steps">
+      <div class="stp"><div class="stp-n">1</div><div class="stp-b">Запиши відео<small>1–2 хвилини. Якість не важлива.</small></div></div>
+      <div class="stp"><div class="stp-n">2</div><div class="stp-b">Завантаж на Google Drive, YouTube або Dropbox<small>Відкрий доступ за посиланням.</small></div></div>
+      <div class="stp"><div class="stp-n">3</div><div class="stp-b">Встав посилання нижче</div></div>
+    </div>
+  </div>
+  <label class="vlbl" for="vUrl">Посилання на відео</label>
+  <input class="vfi" type="url" id="vUrl" placeholder="https://drive.google.com/... або https://youtu.be/..." oninput="vChk()">
+  <div class="vh">Google Drive, YouTube, Dropbox, OneDrive.<br>Труднощі? <a href="mailto:o.kovalyuk@dan-it.com.ua">o.kovalyuk@dan-it.com.ua</a></div>
+  <button class="btn" style="margin-top:0" onclick="showResults()">Завершити реєстрацію <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+  <button class="vsk" onclick="showResults()">Пропустити цей крок</button>
+</div>
+<div class="sc" id="sr">
+  <div class="rring-w"><div class="rring">
+    <svg width="190" height="190" viewBox="0 0 190 190">
+      <circle cx="95" cy="95" r="78" fill="none" stroke="#EDEDF9" stroke-width="12"/>
+      <circle cx="95" cy="95" r="78" fill="none" stroke="#8D59FF" stroke-width="12" stroke-linecap="round" stroke-dasharray="490" id="rArc" stroke-dashoffset="490" style="transition:stroke-dashoffset 1.2s ease"/>
+    </svg>
+    <div class="rrt"><div class="rpct" id="rPct">0%</div><div class="rsub">загальний</div></div>
+  </div></div>
+  <div class="rname" id="rName"></div>
+  <h2 class="rtit" id="rTit"></h2>
+  <p class="rdsc" id="rSub"></p>
+  <div class="dgrid">
+    <div class="dc"><div class="dl">Допитливість</div><div class="dt"><div class="df" id="bc"></div></div><div class="dv" id="vc">—</div></div>
+    <div class="dc"><div class="dl">Логіка</div><div class="dt"><div class="df" id="bl"></div></div><div class="dv" id="vl">—</div></div>
+    <div class="dc"><div class="dl">Цифрові навички</div><div class="dt"><div class="df" id="bd"></div></div><div class="dv" id="vd">—</div></div>
+    <div class="dc"><div class="dl">Мотивація</div><div class="dt"><div class="df" id="bm"></div></div><div class="dv" id="vm">—</div></div>
+  </div>
+  <div class="vc" id="vCard">
+    <div class="vt"><span class="vd" id="vDot"></span><span id="vTag"></span></div>
+    <div class="vb" id="vBody"></div>
+  </div>
+  <div class="hb"><div class="hb-ic"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></div><div class="hb-tx"><strong>Заявку надіслано.</strong> Організатори зв'яжуться з вами за вказаним телефоном або електронною поштою щодо результатів відбору та дати старту.</div></div>
+  <div class="ract">
+    <button class="rb" onclick="restart()">Нова заявка</button>
+    <button class="rc" onclick="window.open('https://dan-it.com.ua','_blank')">Сайт DAN.IT <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+  </div>
+</div>
+
+  </main>
+</div></div>
+
+<script>
+var PROGRAM='AI for Teens';
+var ARROW='<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
+// URL вебзастосунку Google Apps Script (закінчується на /exec)
+var ENDPOINT='https://script.google.com/macros/s/AKfycbxlnkPxnL5durolNmiQ7XKR3Ru3IQDDTGNLoLsnCdVuwF2ao2QmWYlfg2HnsUuNLssE/exec';
+var CATS={curiosity:'Допитливість',logic:'Логіка',digital:'Цифрові навички',motivation:'Мотивація'};
+var QUESTIONS=[
+ {cat:'motivation',text:'Чому ти хочеш навчатися на курсі AI for Teens?',opts:[
+  {text:'Хочу зрозуміти, як працюють ChatGPT, Claude та інші AI-інструменти',score:3},
+  {text:'Хочу навчитися програмувати і створити власного чатбота',score:3},
+  {text:'Друзі йдуть — і я з ними за компанію',score:1},
+  {text:'Батьки порадили, бо це корисно для майбутнього',score:1}]},
+ {cat:'logic',text:'Продовж послідовність: 2, 4, 8, 16, …',opts:[
+  {text:'32',score:3},{text:'24',score:0},{text:'20',score:0},{text:'18',score:0}]},
+ {cat:'digital',text:'Як часто ти користуєшся комп\'ютером або ноутбуком (не телефоном)?',opts:[
+  {text:'Щодня',score:3},
+  {text:'Кілька разів на тиждень',score:2},
+  {text:'Рідко — здебільшого користуюся телефоном',score:1},
+  {text:'Майже ніколи',score:0}]},
+ {cat:'curiosity',text:'Ти поставив запитання чат-боту зі штучним інтелектом і отримав дуже впевнену відповідь. Що зробиш?',opts:[
+  {text:'Якщо це важливо — перевірю в інших джерелах, бо AI теж помиляється',score:3},
+  {text:'Попрошу AI пояснити детальніше або навести приклади',score:2},
+  {text:'Повірю — штучний інтелект не помиляється',score:0},
+  {text:'Одразу скопіюю відповідь, навіть не читаючи',score:0}]},
+ {cat:'logic',text:'Робот виконує правило: «Якщо світло червоне — стій, інакше — йди». Світло зелене. Що зробить робот?',opts:[
+  {text:'Піде',score:3},{text:'Зупиниться',score:0},{text:'Чекатиме, поки світло стане червоним',score:0},{text:'Вимкнеться',score:0}]},
+ {cat:'motivation',text:'Курс триває 2,5 місяці: два заняття на тиждень і домашні завдання. Як ти до цього ставишся?',opts:[
+  {text:'Готовий регулярно виділяти на це час',score:3},
+  {text:'Постараюся, але іноді можу пропускати',score:2},
+  {text:'Не впевнений, що матиму час',score:1},
+  {text:'На заняття ходитиму, а домашні завдання робити не буду',score:0}]},
+ {cat:'digital',text:'Що з цього безпечно писати в чат зі штучним інтелектом?',opts:[
+  {text:'Запитання про тему з уроку історії',score:3},
+  {text:'Свою домашню адресу і номер телефону',score:0},
+  {text:'Пароль від свого акаунта',score:0},
+  {text:'Фото свого документа',score:0}]},
+ {cat:'curiosity',text:'Коли ти востаннє вчився чогось нового просто тому, що стало цікаво — без жодного примусу?',opts:[
+  {text:'Дуже давно, зазвичай вчуся лише коли треба',score:1},
+  {text:'Іноді — якщо тема мені дуже подобається',score:2},
+  {text:'Часто — я регулярно шукаю щось нове для себе',score:3},
+  {text:'Майже постійно — мені завжди цікаво щось нове',score:3}]},
+ {cat:'logic',text:'Починаємо з числа 0. Чотири рази поспіль додаємо до нього 3. Яке число вийде?',opts:[
+  {text:'12',score:3},{text:'7',score:0},{text:'15',score:0},{text:'4',score:0}]},
+ {cat:'digital',text:'Що таке «промпт», коли працюєш зі штучним інтелектом?',opts:[
+  {text:'Запит або інструкція, яку ти пишеш для AI',score:3},
+  {text:'Комп\'ютерний вірус',score:0},
+  {text:'Мова програмування',score:0},
+  {text:'Не знаю, але хочу дізнатися',score:1}]},
+ {cat:'curiosity',text:'Ти бачиш незнайоме слово або поняття в тексті. Що робиш?',opts:[
+  {text:'Пропускаю — зазвичай і без нього зрозуміло',score:1},
+  {text:'Намагаюся здогадатися з контексту',score:2},
+  {text:'Одразу шукаю в інтернеті — хочу знати точно',score:3},
+  {text:'Шукаю, а потім читаю ще кілька статей про пов\'язані теми',score:3}]},
+ {cat:'motivation',text:'Що ти хотів би створити у фінальному проєкті курсу?',opts:[
+  {text:'Власний сайт з AI-текстами та ілюстраціями',score:3},
+  {text:'Чатбота на Python, який відповідає на запитання',score:3},
+  {text:'Ілюстровану AI-книгу або комікс',score:3},
+  {text:'Поки не думав про це',score:1}]}
+];
+QUESTIONS.forEach(function(q){q.catLabel=CATS[q.cat];});
+
+var R,CQ=0,isLast=false,ANS=[],VID='',SENT=false;
+function blankR(){return {pLast:'',pFirst:'',pMid:'',pPhone:'',pEmail:'',status:'',hromada:'',cLast:'',cFirst:'',cMid:'',cYear:'',gender:'',disability:'',device:'',c1:false,c2:false,c3:false};}
+R=blankR();
+
+function G(id){return document.getElementById(id);}
+function H(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function V(id){var e=G(id);return e?e.value.trim():'';}
+function sv(id,c){var e=G(id);if(e)e.classList[c?'add':'remove']('err');}
+function focusEl(el){el.scrollIntoView({behavior:'smooth',block:'center'});}
+
+var STEP={s1:1,s2:2,s3:3,s4:4,sq:4,sv:5,sr:6},SNAME=['','Батьки','Дитина','Згоди','Тест','Відео','Готово'];
+function go(id){
+  document.querySelectorAll('.sc').forEach(function(s){s.classList.remove('on');});
+  G(id).classList.add('on');
+  var land=id==='s0';
+  G('landing').style.display=land?'block':'none';
+  G('flow').classList[land?'remove':'add']('on');
+  G('hCta').style.display=land?'':'none';
+  if(id!=='sq') G('pw').style.display='none';
+  window.scrollTo(0,0);
+  var titles={'s0':'AI for Teens','s1':'Реєстрація · батьки','s2':'Реєстрація · дитина','s3':'Реєстрація · згоди','s4':'Вступний тест','sq':'Вступний тест','sv':'Відео-знайомство','sr':'Результати'};
+  G('hT').textContent=titles[id]||'';
+  var n=STEP[id]||0;
+  document.querySelectorAll('#rail li').forEach(function(li){var k=+li.dataset.k;li.className=k===n?'on':(k<n?'done':'');});
+  document.querySelectorAll('#mdots i').forEach(function(d,i){d.className=i+1===n?'on':(i+1<n?'done':'');});
+  if(n){G('mNum').textContent=n;G('mName').textContent=SNAME[n];}
+}
+
+function pick(key,val,el){
+  var group=el.parentNode;
+  group.querySelectorAll('.ro').forEach(function(r){r.classList.remove('sel');});
+  el.classList.add('sel');
+  R[key]=val;
+  if(key==='hromada'){
+    var oi=G('hOther');
+    oi.style.display=val==='other'?'block':'none';
+    if(val!=='other'){oi.value='';oi.classList.remove('err');}
+  }
+  if(key==='device') G('devNote').style.display=val==='Так'?'none':'flex';
+}
+
+function svgOk(){return '<svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';}
+
+function chk(n){
+  var key='c'+n;
+  R[key]=!R[key];
+  var w=G('c'+n+'w'),b=G('c'+n+'b');
+  if(R[key]){w.classList.add('chk');b.innerHTML=svgOk();}
+  else{w.classList.remove('chk');b.innerHTML='';}
+  if(R.c1&&R.c3) G('cErr').classList.remove('on');
+}
+
+function reqFields(ids){
+  var ok=true,first=null;
+  ids.forEach(function(id){var v=V(id);sv(id,!v);if(!v){ok=false;if(!first)first=G(id);}});
+  if(first) focusEl(first);
+  return ok;
+}
+
+document.addEventListener('input',function(e){if(e.target.classList&&e.target.classList.contains('fi')&&e.target.value.trim())e.target.classList.remove('err');});
+
+function submitParents(){
+  if(!reqFields(['pLast','pFirst','pMid','pPhone','pEmail'])) return;
+  var pe=G('pErr');pe.classList.remove('on');
+  var digits=V('pPhone').replace(/\D/g,'');
+  if(digits.length<10||digits.length>13){sv('pPhone',true);pe.textContent='Перевірте номер телефону — наприклад, +380 67 123 45 67';pe.classList.add('on');focusEl(G('pPhone'));return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(V('pEmail'))){sv('pEmail',true);pe.textContent='Перевірте адресу електронної пошти';pe.classList.add('on');focusEl(G('pEmail'));return;}
+  if(!R.status){focusEl(G('rgStatus'));return;}
+  if(!R.hromada){focusEl(G('rgHromada'));return;}
+  if(R.hromada==='other'&&!V('hOther')){G('hOther').classList.add('err');focusEl(G('hOther'));return;}
+  R.pLast=V('pLast');R.pFirst=V('pFirst');R.pMid=V('pMid');
+  R.pPhone=V('pPhone');R.pEmail=V('pEmail');
+  R.hromadaFinal=R.hromada==='other'?V('hOther'):R.hromada;
+  go('s2');
+}
+
+function submitChild(){
+  if(!reqFields(['cLast','cFirst','cMid','cYear'])) return;
+  var y=parseInt(V('cYear'),10);
+  if(!(y>=2011&&y<=2015)){sv('cYear',true);G('yErr').classList.add('on');focusEl(G('cYear'));return;}
+  G('yErr').classList.remove('on');
+  if(!R.gender){focusEl(G('rgGender'));return;}
+  if(!R.disability){focusEl(G('rgDisab'));return;}
+  if(!R.device){focusEl(G('rgDevice'));return;}
+  R.cLast=V('cLast');R.cFirst=V('cFirst');R.cMid=V('cMid');R.cYear=V('cYear');
+  go('s3');
+}
+
+function submitConsent(){
+  if(!R.c3||!R.c1){G('cErr').classList.add('on');focusEl(G(!R.c3?'c3w':'c1w'));return;}
+  G('cErr').classList.remove('on');
+  go('s4');
+}
+
+function startTest(){
+  CQ=0;ANS=[];
+  for(var i=0;i<QUESTIONS.length;i++) ANS.push(null);
+  QUESTIONS.forEach(function(q){q._s=q.opts.slice().sort(function(){return Math.random()-.5;});});
+  go('sq');
+  G('pw').style.display='block';G('hT').textContent='';
+  drawQ();
+}
+
+function drawQ(){
+  var q=QUESTIONS[CQ],tot=QUESTIONS.length;
+  G('qT').textContent='Питання '+(CQ+1);
+  G('qC').textContent=(CQ+1)+' / '+tot;
+  G('qCat').textContent=q.catLabel;
+  G('hT').textContent=(CQ+1)+' / '+tot;
+  G('pf').style.width=((CQ+1)/tot*100)+'%';
+  G('qTxt').textContent=q.text;
+  var answered=ANS[CQ]!==null,selTxt=answered?ANS[CQ]._t:null,L=['A','B','C','D'],html='';
+  q._s.forEach(function(opt,i){
+    var sel=selTxt===opt.text?' sel':'';
+    html+='<div class="opt'+sel+'" onclick="pick_ans('+i+')"><div class="ol">'+L[i]+'</div><div class="ot">'+H(opt.text)+'</div></div>';
+  });
+  G('qOpts').innerHTML=html;
+  isLast=(CQ===tot-1);
+  G('bPrev').disabled=(CQ===0);
+  G('bNext').disabled=!answered;
+  G('bNext').innerHTML=(isLast?'Завершити':'Далі')+' '+ARROW;
+}
+
+function pick_ans(i){
+  var q=QUESTIONS[CQ];
+  ANS[CQ]={score:q._s[i].score,cat:q.cat,_t:q._s[i].text};
+  drawQ();
+}
+
+function qPrev(){if(CQ>0){CQ--;drawQ();}}
+function qNext(){
+  if(ANS[CQ]===null) return;
+  if(isLast){go('sv');G('pf').style.width='100%';G('vUrl').value='';vChk();}
+  else{CQ++;drawQ();}
+}
+
+function vChk(){
+  var v=V('vUrl');
+  G('vUrl').className='vfi'+(/^https?:\/\//i.test(v)?' ok':'');
+}
+
+function showResults(){
+  if(SENT) return;
+  VID=V('vUrl');
+  if(VID&&!/^https?:\/\//i.test(VID)) VID='https://'+VID;
+  var cM={curiosity:0,logic:0,digital:0,motivation:0};
+  var cS={curiosity:0,logic:0,digital:0,motivation:0};
+  QUESTIONS.forEach(function(q){cM[q.cat]+=3;});
+  ANS.forEach(function(a){if(a)cS[a.cat]+=a.score;});
+  var P={};
+  Object.keys(cM).forEach(function(k){P[k]=Math.round((cS[k]/cM[k])*100);});
+  var avg=Math.round((P.curiosity+P.logic+P.digital+P.motivation)/4);
+  var cn=R.cFirst+' '+R.cLast;
+  go('sr');
+  G('pw').style.display='none';
+  G('rName').textContent=cn;
+  setTimeout(function(){
+    G('rArc').style.strokeDashoffset=490-(490*avg/100);
+    G('rPct').textContent=avg+'%';
+    G('bc').style.width=P.curiosity+'%';G('vc').textContent=P.curiosity+'%';
+    G('bl').style.width=P.logic+'%';G('vl').textContent=P.logic+'%';
+    G('bd').style.width=P.digital+'%';G('vd').textContent=P.digital+'%';
+    G('bm').style.width=P.motivation+'%';G('vm').textContent=P.motivation+'%';
+  },120);
+  var ti,su,tg,bh,cl,dc;
+  if(avg>=80){ti='Відмінний результат';su='У тебе є все, щоб успішно опанувати AI та Python.';tg='Рекомендовано до програми';bh='<strong>'+H(cn)+'</strong> демонструє високий рівень допитливості, логіки та мотивації.';cl='vc';dc='#8D59FF';}
+  else if(avg>=55){ti='Хороший потенціал';su='Є сильна база. Курс допоможе розвинути решту.';tg='Рекомендовано з підтримкою';bh='<strong>'+H(cn)+'</strong> має хороший потенціал і цікавість до нових технологій.';cl='vc';dc='#8D59FF';}
+  else{ti='Дякуємо за відповіді';su='Рекомендуємо коротку розмову з викладачем перед стартом.';tg='Рекомендуємо консультацію';bh='<strong>'+H(cn)+'</strong> може потребувати трохи більше часу та підтримки ментора на старті.';cl='vc';dc='#212121';}
+  if(VID)bh+='<br><br><strong>Відео:</strong> <a href="'+H(VID)+'" target="_blank" rel="noopener">'+H(VID)+'</a>';
+  G('rTit').textContent=ti;G('rSub').textContent=su;
+  G('vCard').className=cl;G('vTag').textContent=tg;G('vDot').style.background=dc;G('vBody').innerHTML=bh;
+  var answers=QUESTIONS.map(function(q,i){return (i+1)+'. '+(ANS[i]?ANS[i]._t+' ('+ANS[i].score+')':'—');}).join('\n');
+  SENT=true;
+  if(!ENDPOINT){console.warn('ENDPOINT не задано: заявку не надіслано');return;}
+  fetch(ENDPOINT,{
+    method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify({program:PROGRAM,submittedAt:new Date().toISOString(),
+      childFirstName:R.cFirst,childLastName:R.cLast,childMid:R.cMid,childYear:R.cYear,
+      gender:R.gender,disability:R.disability,device:R.device,
+      parentLastName:R.pLast,parentFirstName:R.pFirst,parentMid:R.pMid,parentPhone:R.pPhone,parentEmail:R.pEmail,
+      status:R.status==='vpo'?'ВПО':'Місцевий',hromada:R.hromadaFinal,
+      scheduleConfirmed:R.c3?'Так':'Ні',consent1:R.c1?'Так':'Ні',consent2:R.c2?'Так':'Ні',
+      curiosity:P.curiosity,logic:P.logic,digital:P.digital,motivation:P.motivation,
+      total:avg,verdict:tg,answers:answers,videoUrl:VID})
+  }).catch(function(){});
+}
+
+function restart(){
+  R=blankR();
+  CQ=0;ANS=[];VID='';SENT=false;
+  ['pLast','pFirst','pMid','pPhone','pEmail','cLast','cFirst','cMid','cYear','hOther','vUrl'].forEach(function(id){var e=G(id);if(e){e.value='';e.classList.remove('err');}});
+  document.querySelectorAll('.ro').forEach(function(r){r.classList.remove('sel');});
+  G('hOther').style.display='none';G('devNote').style.display='none';
+  [1,2,3].forEach(function(n){var w=G('c'+n+'w'),b=G('c'+n+'b');if(w)w.classList.remove('chk');if(b)b.innerHTML='';});
+  ['cErr','pErr','yErr'].forEach(function(id){G(id).classList.remove('on');});
+  G('rArc').style.strokeDashoffset=490;
+  ['bc','bl','bd','bm'].forEach(function(id){G(id).style.width='0%';});
+  G('pw').style.display='none';G('pf').style.width='0%';
+  go('s0');
+}
+</script>
+</body>
+</html>
